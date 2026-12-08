@@ -1,0 +1,43 @@
+# A copy of a workflow's form, for a screenshot. It does nothing. Delete it after the screenshot.
+name: Crowdin
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Operation
+        type: choice
+        options:
+          - Check connection
+          - Inventory
+          - Test record
+          - Upload sources
+          - Download translations
+          - Write translations
+        default: Check connection
+      datocms_environment:
+        description: DatoCMS environment
+        type: choice
+        options:
+          - develop
+          - staging
+          - production
+        default: develop
+      dry_run:
+        description: Dry run (list what would change, change nothing)
+        type: boolean
+        default: false
+      upload_translations:
+        description: "Upload sources: also upload the translations DatoCMS holds"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  crowdin:
+    name: ${{ inputs.operation }}${{ inputs.datocms_environment && format(' ({0})', inputs.datocms_environment) || '' }}${{ inputs.dry_run && ' (dry run)' || '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run
+        run: echo "This workflow only shows a form. It does nothing."
