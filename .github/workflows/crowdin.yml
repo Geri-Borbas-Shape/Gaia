@@ -9,11 +9,11 @@ on:
         type: choice
         options:
           - Check connection
-          - Inventory
-          - Test record
-          - Upload sources
-          - Download translations
-          - Write translations
+          - Check strings on DatoCMS
+          - Write test record to DatoCMS
+          - Upload strings to Crowdin
+          - Download translations from Crowdin
+          - Write translations to DatoCMS
         default: Check connection
       datocms_environment:
         description: DatoCMS environment
@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       upload_translations:
-        description: "Upload sources: also upload the translations DatoCMS holds"
+        description: "Upload strings to Crowdin: also upload the translations DatoCMS holds"
         type: boolean
         default: false
 
