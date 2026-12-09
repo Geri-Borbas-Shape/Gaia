@@ -8,13 +8,13 @@ on:
         description: Operation
         type: choice
         options:
-          - Check connection
-          - Check strings on DatoCMS
-          - Write test record to DatoCMS
-          - Upload strings to Crowdin
-          - Download translations from Crowdin
-          - Write translations to DatoCMS
-        default: Check connection
+          - 1. Upload DatoCMS strings to Crowdin
+          - 2. Download translations from Crowdin
+          - 3. Write translations to DatoCMS
+          - "Test: Check connection"
+          - "Test: Check strings on DatoCMS"
+          - "Test: Write test record to DatoCMS"
+        default: "Test: Check connection"
       datocms_environment:
         description: DatoCMS environment
         type: choice
@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       upload_translations:
-        description: "Upload strings to Crowdin: also upload the translations DatoCMS holds"
+        description: "Setup: also upload the translations DatoCMS holds (with 1. Upload)"
         type: boolean
         default: false
 
