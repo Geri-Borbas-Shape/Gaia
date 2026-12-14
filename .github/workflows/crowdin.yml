@@ -11,18 +11,21 @@ on:
           - 1. Upload DatoCMS strings to Crowdin
           - 2. Download translations from Crowdin
           - 3. Write translations to DatoCMS
+          - 4. Copy from staging to production (DatoCMS)
+          - "Setup: Copy from production to staging (DatoCMS)"
+          - "Setup: Run migrations"
           - "Test: Check connection"
           - "Test: Check strings on DatoCMS"
           - "Test: Write test record to DatoCMS"
+          - "Test: Copy from production to develop (DatoCMS)"
         default: "Test: Check connection"
       datocms_environment:
-        description: DatoCMS environment
+        description: DatoCMS environment (not used by the operations that end in DatoCMS)
         type: choice
         options:
-          - develop
           - staging
-          - production
-        default: develop
+          - develop
+        default: staging
       dry_run:
         description: Dry run (list what would change, change nothing)
         type: boolean
