@@ -1,0 +1,19 @@
+# A copy of a workflow's form, for a screenshot. It does nothing. Delete it after the screenshot.
+name: Deploy to Staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      english_first:
+        description: Records start in English alone (turn off "All locales required?" on every model)
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run
+        run: echo "This workflow only shows a form. It does nothing."
